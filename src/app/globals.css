@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-50: #f8f1fb;
+  --color-brand-100: #f0e2f6;
+  --color-brand-200: #e0c3ec;
+  --color-brand-300: #c995dc;
+  --color-brand-400: #a960c3;
+  --color-brand-500: #8e3ea9;
+  --color-brand-600: #7a2e93;
+  --color-brand-700: #65247a;
+  --color-brand-800: #4c1b5c;
+  --color-brand-900: #2f1038;
+  --color-brand-950: #1f0a26;
+
+  --color-canvas: #fbf8fd;
+  --color-ink: #1d1320;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-brand-300 bg-white px-4 py-2 text-sm font-medium text-brand-600 transition hover:border-brand-600 hover:bg-brand-600 hover:text-white;
+  }
+  .input {
+    @apply w-full rounded-md border border-neutral-200 bg-white px-3.5 py-2.5 text-sm outline-none transition placeholder:text-neutral-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-neutral-700;
+  }
+}
