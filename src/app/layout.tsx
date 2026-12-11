@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { Header } from "@/components/header";
-import { Footer } from "@/components/footer";
-import { Toaster } from "@/components/toaster";
+import { CatalogProvider } from "@/components/catalog-provider";
+import { MediaProvider } from "@/components/app-image";
+import { getCatalog, getMediaConfig } from "@/lib/catalog";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -19,14 +19,15 @@ export const metadata: Metadata = {
     "Hand-kneaded sourdoughs, crisp brioche, celebration cakes and French patisserie, baked fresh every morning and delivered to your door.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Cached ("use cache" + tag); refreshed when an admin edits the catalog.
+  const [catalog, media] = await Promise.all([getCatalog(), getMediaConfig()]);
   return (
     <html lang="en" className={`${jakarta.variable} h-full`}>
       <body className="flex min-h-full flex-col">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <Toaster />
+        <MediaProvider config={media}>
+          <CatalogProvider catalog={catalog}>{children}</CatalogProvider>
+        </MediaProvider>
       </body>
     </html>
   );

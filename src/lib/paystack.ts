@@ -5,9 +5,7 @@ const PAYSTACK_BASE = "https://api.paystack.co";
 function secretKey() {
   const key = process.env.PAYSTACK_SECRET_KEY;
   if (!key) {
-    throw new Error(
-      "PAYSTACK_SECRET_KEY is not set. Add it to .env.local (see .env.example).",
-    );
+    throw new Error("PAYSTACK_SECRET_KEY is not set. Add it to .env (see .env.example).");
   }
   return key;
 }
@@ -61,25 +59,6 @@ export type VerifyData = {
   channel: string;
   gateway_response: string;
   customer: { email: string; first_name: string | null; last_name: string | null };
-  metadata: OrderMetadata | "" | null;
-};
-
-export type OrderLine = {
-  id: string;
-  name: string;
-  option?: string;
-  qty: number;
-  unitPrice: number;
-};
-
-export type OrderMetadata = {
-  customer_name: string;
-  phone: string;
-  address: string;
-  notes?: string;
-  items: OrderLine[];
-  subtotal: number;
-  delivery: number;
 };
 
 export function verifyTransaction(reference: string) {

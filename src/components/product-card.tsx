@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { AppImage } from "@/components/app-image";
 import Link from "next/link";
 import { Heart, ShoppingCart, SlidersHorizontal } from "lucide-react";
 import {
@@ -38,7 +38,7 @@ export function ProductCard({
         }`}
       >
         <Link href={href} aria-label={product.name}>
-          <Image
+          <AppImage
             src={product.image}
             alt={product.name}
             fill

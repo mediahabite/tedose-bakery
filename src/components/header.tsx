@@ -6,11 +6,12 @@ import { Suspense, useState } from "react";
 import { ChevronDown, Heart, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { Logo } from "./logo";
 import { NavLinks, NAV } from "./nav-links";
-import { categories } from "@/lib/products";
+import { useCatalog } from "./catalog-provider";
 import { useShop } from "@/store/shop-store";
 
 export function Header() {
   const { cart, wishlist } = useShop();
+  const { categories } = useCatalog();
   const cartCount = cart.reduce((n, i) => n + i.qty, 0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -54,11 +55,11 @@ export function Header() {
             <Badge n={wishlist.length} />
           </Link>
           <Link
-            href="/login"
+            href="/account"
             className="hidden items-center gap-2 rounded-full px-3 py-2 text-sm text-neutral-700 transition hover:text-brand-600 md:flex"
           >
             <User className="size-[18px]" />
-            Login / Register
+            My Account
           </Link>
           <Link
             href="/cart"
@@ -127,11 +128,11 @@ export function Header() {
               </div>
             </details>
             <Link
-              href="/login"
+              href="/account"
               onClick={() => setMobileOpen(false)}
               className="rounded-md px-2 py-2.5 text-sm font-medium text-neutral-700 hover:bg-brand-50 md:hidden"
             >
-              Login / Register
+              My Account
             </Link>
           </nav>
         </div>

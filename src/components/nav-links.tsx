@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
-import { categories } from "@/lib/products";
+import { useCatalog } from "./catalog-provider";
 
 export const NAV = [
   { href: "/", label: "Home" },
@@ -14,6 +14,7 @@ export const NAV = [
 ];
 
 function Links({ pathname }: { pathname: string | null }) {
+  const { categories } = useCatalog();
   const isActive = (href: string) =>
     pathname !== null && (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const cls = (href: string) =>

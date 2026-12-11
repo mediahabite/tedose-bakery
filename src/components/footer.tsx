@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "./logo";
-import { categories } from "@/lib/products";
+import { getCatalog } from "@/lib/catalog";
 
 const company = [
   { href: "/", label: "Home" },
@@ -12,13 +12,14 @@ const company = [
 ];
 
 const customer = [
-  { href: "/login", label: "My Account" },
-  { href: "/track-order", label: "My Orders" },
+  { href: "/account", label: "My Account" },
+  { href: "/account", label: "My Orders" },
   { href: "/contact", label: "Contact Us" },
   { href: "/checkout", label: "Checkout" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const { categories } = await getCatalog();
   return (
     <footer className="bg-brand-950 text-brand-100">
       <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">

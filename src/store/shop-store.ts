@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { getProductById, unitPrice } from "@/lib/products";
+import { unitPrice, type Product } from "@/lib/products";
 
 export type CartItem = { productId: string; optionId?: string; qty: number };
 
@@ -22,11 +22,9 @@ function load() {
     if (raw) {
       const parsed = JSON.parse(raw) as State;
       state = {
-        // drop items whose product no longer exists
-        cart: (parsed.cart ?? []).filter(
-          (i) => getProductById(i.productId) && i.qty > 0,
-        ),
-        wishlist: (parsed.wishlist ?? []).filter((id) => getProductById(id)),
+        // Items whose product was removed are skipped by cartLines() at render time.
+        cart: (parsed.cart ?? []).filter((i) => i.qty > 0),
+        wishlist: parsed.wishlist ?? [],
       };
     }
   } catch {
@@ -107,9 +105,10 @@ export function useShop() {
   );
 }
 
-export function cartLines(cart: CartItem[]) {
+/** Resolve cart items against the current catalog, dropping ones that are no longer sold. */
+export function cartLines(cart: CartItem[], products: Map<string, Product>) {
   return cart.flatMap((item) => {
-    const product = getProductById(item.productId);
+    const product = products.get(item.productId);
     if (!product) return [];
     const price = unitPrice(product, item.optionId);
     if (price === undefined) return [];

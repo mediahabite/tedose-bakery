@@ -1,4 +1,5 @@
 import { verifyWebhookSignature } from "@/lib/paystack";
+import { syncPaystackPayment } from "@/lib/orders";
 
 /**
  * Paystack webhook. Set this URL in Paystack Dashboard → Settings → API Keys & Webhooks:
@@ -15,21 +16,12 @@ export async function POST(request: Request) {
     return new Response("Invalid signature", { status: 401 });
   }
 
-  const event = JSON.parse(raw) as {
-    event: string;
-    data: { reference: string; amount: number; status: string; customer?: { email?: string } };
-  };
+  const event = JSON.parse(raw) as { event: string; data: { reference: string } };
 
-  switch (event.event) {
-    case "charge.success":
-      // TODO: persist the order (e.g. database) and notify the kitchen / send a receipt.
-      // Make this idempotent — Paystack may deliver the same event more than once.
-      console.info(
-        `[paystack] payment confirmed ref=${event.data.reference} amount=₦${event.data.amount / 100}`,
-      );
-      break;
-    default:
-      console.info(`[paystack] unhandled event ${event.event}`);
+  if (event.event === "charge.success") {
+    // Re-verify with Paystack's API and mark the order paid. Idempotent, because
+    // Paystack can deliver the same event more than once.
+    await syncPaystackPayment(event.data.reference);
   }
 
   // Acknowledge quickly; Paystack retries on non-200 responses.
